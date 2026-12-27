@@ -1,0 +1,8 @@
+# File sementara dari alat, tidak perlu masuk repository
+__pycache__/
+tb/sim.vvp
+fpga/db/
+fpga/incremental_db/
+desim/sim/work/
+desim/sim/transcript
+*.wlf
