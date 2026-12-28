@@ -69,8 +69,8 @@ module traffic_light_tb;
     // Vektor golden model dan catatan hasil
     // -----------------------------------------------------------------
     logic [15:0] n_ticks_mem [0:0];
-    logic [7:0]  stim        [1:MAXT];      // {skenario, kode}
-    logic [10:0] exp_vec     [0:MAXT];      // {state, lampu}
+    logic [7:0]  stim        [1:MAXT];   // {skenario, kode}
+    logic [10:0] exp_vec     [0:MAXT];   // {state, lampu}
     int          n_ticks;
 
     int    n_cek    [0:N_SCEN-1];
@@ -99,16 +99,16 @@ module traffic_light_tb;
         nama_skenario[7] = "Reset di tengah fase pejalan";
 
         // Transisi FSM yang sah: dari -> ke
-        arc_dari[0] = 0; arc_ke[0] = 1;     // A_GREEN   -> A_YELLOW
-        arc_dari[1] = 1; arc_ke[1] = 2;     // A_YELLOW  -> B_GREEN
-        arc_dari[2] = 1; arc_ke[2] = 4;     // A_YELLOW  -> ALL_RED
-        arc_dari[3] = 2; arc_ke[3] = 3;     // B_GREEN   -> B_YELLOW
-        arc_dari[4] = 3; arc_ke[4] = 0;     // B_YELLOW  -> A_GREEN
-        arc_dari[5] = 3; arc_ke[5] = 4;     // B_YELLOW  -> ALL_RED
-        arc_dari[6] = 4; arc_ke[6] = 5;     // ALL_RED   -> PED_WALK
-        arc_dari[7] = 5; arc_ke[7] = 6;     // PED_WALK  -> PED_FLASH
-        arc_dari[8] = 6; arc_ke[8] = 0;     // PED_FLASH -> A_GREEN
-        arc_dari[9] = 6; arc_ke[9] = 2;     // PED_FLASH -> B_GREEN
+        arc_dari[0] = 0; arc_ke[0] = 1;   // A_GREEN   -> A_YELLOW
+        arc_dari[1] = 1; arc_ke[1] = 2;   // A_YELLOW  -> B_GREEN
+        arc_dari[2] = 1; arc_ke[2] = 4;   // A_YELLOW  -> ALL_RED
+        arc_dari[3] = 2; arc_ke[3] = 3;   // B_GREEN   -> B_YELLOW
+        arc_dari[4] = 3; arc_ke[4] = 0;   // B_YELLOW  -> A_GREEN
+        arc_dari[5] = 3; arc_ke[5] = 4;   // B_YELLOW  -> ALL_RED
+        arc_dari[6] = 4; arc_ke[6] = 5;   // ALL_RED   -> PED_WALK
+        arc_dari[7] = 5; arc_ke[7] = 6;   // PED_WALK  -> PED_FLASH
+        arc_dari[8] = 6; arc_ke[8] = 0;   // PED_FLASH -> A_GREEN
+        arc_dari[9] = 6; arc_ke[9] = 2;   // PED_FLASH -> B_GREEN
     end
 
     // -----------------------------------------------------------------
@@ -156,16 +156,16 @@ module traffic_light_tb;
     // Beri stimulus satu interval tick sesuai kode
     task automatic beri_stimulus(input logic [3:0] kode);
         case (kode)
-            C_PRESS:  mainkan(16'b111111, 6);             // tekan 6 siklus
-            C_BOUNCE: mainkan(16'b1010111111101000, 16);  // memantul, lalu stabil
-            C_GLITCH: mainkan(16'b10011000, 8);           // pulsa 1 dan 2 siklus
-            C_RESET: begin                                // reset 2 siklus
+            C_PRESS:  mainkan(16'b111111, 6);              // tekan 6 siklus
+            C_BOUNCE: mainkan(16'b1010111111101000, 16);   // memantul, lalu stabil
+            C_GLITCH: mainkan(16'b10011000, 8);            // pulsa 1 dan 2 siklus
+            C_RESET: begin                                 // reset 2 siklus
                 @(negedge clk);
                 @(negedge clk) rst_n = 1'b0;
                 @(negedge clk);
                 @(negedge clk) rst_n = 1'b1;
             end
-            default: ;                                    // C_NONE
+            default: ;                                     // C_NONE
         endcase
     endtask
 
@@ -188,7 +188,7 @@ module traffic_light_tb;
     endtask
 
     task automatic laporan();
-        int total_salah, ok_state, ok_arc;
+        int    total_salah, ok_state, ok_arc;
         string status;
         begin
             total_salah = 0; ok_state = 1; ok_arc = 1;
@@ -198,8 +198,8 @@ module traffic_light_tb;
             for (int sc = 0; sc < N_SCEN; sc++) begin
                 if (n_salah[sc] == 0 && n_cek[sc] > 0) status = "PASS";
                 else begin status = "FAIL"; total_salah += (n_salah[sc] > 0) ? n_salah[sc] : 1; end
-                $display("  %0d. %s : %s  (%0d cek, %0d salah)",
-                         sc, rata(nama_skenario[sc], 32), status, n_cek[sc], n_salah[sc]);
+                $display("  %0d. %s : %s  (%0d cek, %0d salah)", sc,
+                         rata(nama_skenario[sc], 32), status, n_cek[sc], n_salah[sc]);
             end
 
             $display("");
@@ -216,9 +216,8 @@ module traffic_light_tb;
             for (int a = 0; a < N_ARC; a++) begin
                 if (arc_hits[a] > 0) status = "OK";
                 else begin status = "BELUM"; ok_arc = 0; end
-                $display("  %s -> %s : %0d kali  %s",
-                         rata(nama_state[arc_dari[a]], 12), rata(nama_state[arc_ke[a]], 12),
-                         arc_hits[a], status);
+                $display("  %s -> %s : %0d kali  %s", rata(nama_state[arc_dari[a]], 12),
+                         rata(nama_state[arc_ke[a]], 12), arc_hits[a], status);
             end
 
             $display("");
@@ -251,8 +250,8 @@ module traffic_light_tb;
         $readmemh("tb/vectors/expected.mem", exp_vec, 0, n_ticks);
 
         for (int i = 0; i < N_SCEN; i++) begin n_cek[i] = 0; n_salah[i] = 0; end
-        for (int i = 0; i < 7; i++) st_hits[i] = 0;
-        for (int i = 0; i < N_ARC; i++) arc_hits[i] = 0;
+        for (int i = 0; i < 7; i++)      st_hits[i]  = 0;
+        for (int i = 0; i < N_ARC; i++)  arc_hits[i] = 0;
 
         // 2) Reset awal, lalu cek kondisi awal (vektor indeks 0)
         repeat (3) @(negedge clk);

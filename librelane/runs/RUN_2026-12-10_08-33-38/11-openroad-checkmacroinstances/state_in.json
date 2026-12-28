@@ -1,0 +1,14 @@
+{
+    "json_h": "/home/agung/Downloads/TUBES_APSDICK/librelane/runs/RUN_2026-12-10_08-33-38/05-yosys-jsonheader/traffic_light_core.h.json",
+    "nl": "/home/agung/Downloads/TUBES_APSDICK/librelane/runs/RUN_2026-12-10_08-33-38/06-yosys-synthesis/traffic_light_core.nl.v",
+    "metrics": {
+        "design__lint_error__count": 0,
+        "design__lint_timing_construct__count": 0,
+        "design__lint_warning__count": 0,
+        "design__inferred_latch__count": 0,
+        "design__instance__count": 291,
+        "design__instance__area": 3697.296,
+        "design__instance_unmapped__count": 0,
+        "synthesis__check_error__count": 0
+    }
+}

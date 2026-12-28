@@ -62,8 +62,8 @@ module de10lite_top #(
     // -----------------------------------------------------------------
     // Pemetaan lampu ke LED
     // -----------------------------------------------------------------
-    assign LEDR = {a_red, a_yellow, a_green, 1'b0,
-                   b_red, b_yellow, b_green, 1'b0,
+    assign LEDR = {a_red, a_yellow, a_green,  1'b0,
+                   b_red, b_yellow, b_green,  1'b0,
                    ped_red, ped_green};
 
 endmodule

@@ -1,0 +1,195 @@
+VERSION 5.7 ;
+  NOWIREEXTENSIONATPIN ON ;
+  DIVIDERCHAR "/" ;
+  BUSBITCHARS "[]" ;
+MACRO traffic_light_core
+  CLASS BLOCK ;
+  FOREIGN traffic_light_core ;
+  ORIGIN 0.000 0.000 ;
+  SIZE 101.685 BY 112.405 ;
+  PIN VGND
+    DIRECTION INOUT ;
+    USE GROUND ;
+    PORT
+      LAYER met4 ;
+        RECT 13.220 10.640 15.220 100.880 ;
+    END
+    PORT
+      LAYER met4 ;
+        RECT 43.220 10.640 45.220 100.880 ;
+    END
+    PORT
+      LAYER met4 ;
+        RECT 73.220 10.640 75.220 100.880 ;
+    END
+    PORT
+      LAYER met5 ;
+        RECT 5.520 18.580 96.140 20.580 ;
+    END
+    PORT
+      LAYER met5 ;
+        RECT 5.520 48.580 96.140 50.580 ;
+    END
+    PORT
+      LAYER met5 ;
+        RECT 5.520 78.580 96.140 80.580 ;
+    END
+  END VGND
+  PIN VPWR
+    DIRECTION INOUT ;
+    USE POWER ;
+    PORT
+      LAYER met4 ;
+        RECT 9.520 10.640 11.520 100.880 ;
+    END
+    PORT
+      LAYER met4 ;
+        RECT 39.520 10.640 41.520 100.880 ;
+    END
+    PORT
+      LAYER met4 ;
+        RECT 69.520 10.640 71.520 100.880 ;
+    END
+    PORT
+      LAYER met5 ;
+        RECT 5.520 14.880 96.140 16.880 ;
+    END
+    PORT
+      LAYER met5 ;
+        RECT 5.520 44.880 96.140 46.880 ;
+    END
+    PORT
+      LAYER met5 ;
+        RECT 5.520 74.880 96.140 76.880 ;
+    END
+  END VPWR
+  PIN a_green
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    ANTENNADIFFAREA 0.702900 ;
+    PORT
+      LAYER met3 ;
+        RECT 0.000 36.760 0.600 37.360 ;
+    END
+  END a_green
+  PIN a_red
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    ANTENNADIFFAREA 0.702900 ;
+    PORT
+      LAYER met2 ;
+        RECT 27.690 0.000 27.970 0.280 ;
+    END
+  END a_red
+  PIN a_yellow
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    ANTENNADIFFAREA 0.702900 ;
+    PORT
+      LAYER met3 ;
+        RECT 0.000 40.840 0.600 41.440 ;
+    END
+  END a_yellow
+  PIN b_green
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    ANTENNADIFFAREA 0.702900 ;
+    PORT
+      LAYER met3 ;
+        RECT 0.000 38.120 0.600 38.720 ;
+    END
+  END b_green
+  PIN b_red
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    ANTENNADIFFAREA 0.702900 ;
+    PORT
+      LAYER met3 ;
+        RECT 0.000 35.400 0.600 36.000 ;
+    END
+  END b_red
+  PIN b_yellow
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    ANTENNADIFFAREA 0.702900 ;
+    PORT
+      LAYER met3 ;
+        RECT 0.000 47.640 0.600 48.240 ;
+    END
+  END b_yellow
+  PIN clk
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.852000 ;
+    PORT
+      LAYER met3 ;
+        RECT 0.000 95.240 0.600 95.840 ;
+    END
+  END clk
+  PIN ped_btn
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.213000 ;
+    PORT
+      LAYER met3 ;
+        RECT 0.000 61.240 0.600 61.840 ;
+    END
+  END ped_btn
+  PIN ped_green
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    ANTENNADIFFAREA 0.702900 ;
+    PORT
+      LAYER met2 ;
+        RECT 50.690 0.000 50.970 0.280 ;
+    END
+  END ped_green
+  PIN ped_red
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    ANTENNADIFFAREA 0.702900 ;
+    PORT
+      LAYER met2 ;
+        RECT 43.330 0.000 43.610 0.280 ;
+    END
+  END ped_red
+  PIN rst_n
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.213000 ;
+    PORT
+      LAYER met3 ;
+        RECT 101.085 15.000 101.685 15.600 ;
+    END
+  END rst_n
+  OBS
+      LAYER nwell ;
+        RECT 5.330 10.795 96.330 100.830 ;
+      LAYER li1 ;
+        RECT 5.520 10.795 96.140 100.725 ;
+      LAYER met1 ;
+        RECT 1.910 10.640 96.140 100.880 ;
+      LAYER met2 ;
+        RECT 1.930 0.560 95.120 100.825 ;
+        RECT 1.930 0.280 27.410 0.560 ;
+        RECT 28.250 0.280 43.050 0.560 ;
+        RECT 43.890 0.280 50.410 0.560 ;
+        RECT 51.250 0.280 95.120 0.560 ;
+      LAYER met3 ;
+        RECT 0.600 96.240 101.085 100.805 ;
+        RECT 1.000 94.840 101.085 96.240 ;
+        RECT 0.600 62.240 101.085 94.840 ;
+        RECT 1.000 60.840 101.085 62.240 ;
+        RECT 0.600 48.640 101.085 60.840 ;
+        RECT 1.000 47.240 101.085 48.640 ;
+        RECT 0.600 41.840 101.085 47.240 ;
+        RECT 1.000 40.440 101.085 41.840 ;
+        RECT 0.600 39.120 101.085 40.440 ;
+        RECT 1.000 35.000 101.085 39.120 ;
+        RECT 0.600 16.000 101.085 35.000 ;
+        RECT 0.600 14.600 100.685 16.000 ;
+        RECT 0.600 10.715 101.085 14.600 ;
+  END
+END traffic_light_core
+END LIBRARY
+

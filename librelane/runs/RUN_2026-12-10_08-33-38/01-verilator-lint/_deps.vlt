@@ -1,0 +1,5 @@
+`verilator_config
+lint_off -rule DECLFILENAME
+lint_off -rule EOFNEWLINE
+lint_off -rule UNDRIVEN -file "/home/agung/Downloads/TUBES_APSDICK/librelane/runs/RUN_2026-12-10_08-33-38/tmp/5b018ff12eba403a8256ec1224d5ca30.bb.v"
+lint_off -rule UNUSEDSIGNAL -file "/home/agung/Downloads/TUBES_APSDICK/librelane/runs/RUN_2026-12-10_08-33-38/tmp/5b018ff12eba403a8256ec1224d5ca30.bb.v"

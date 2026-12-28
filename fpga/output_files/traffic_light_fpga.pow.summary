@@ -1,0 +1,12 @@
+Power Analyzer Status : Successful - Thu Dec 10 08:42:47 2026
+Quartus Prime Version : 24.1std.0 Build 1077 03/04/2025 SC Lite Edition
+Revision Name : traffic_light_fpga
+Top-level Entity Name : de10lite_top
+Family : MAX 10
+Device : 10M50DAF484C7G
+Power Models : Final
+Total Thermal Power Dissipation : 116.76 mW
+Core Dynamic Thermal Power Dissipation : 1.34 mW
+Core Static Thermal Power Dissipation : 90.02 mW
+I/O Thermal Power Dissipation : 25.40 mW
+Power Estimation Confidence : Low: user provided insufficient toggle rate data

@@ -7,11 +7,11 @@ Tugas file ini:
      (bukan menyalin RTL), per 1 tick = 1 detik.
   2. Menyusun skenario uji (kapan tombol ditekan, bouncing, reset).
   3. Menulis vektor uji untuk testbench:
-       vectors/n_ticks.mem  : jumlah tick (heksadesimal)
-       vectors/stim.mem     : stimulus tiap tick -> {skenario[3:0], kode[3:0]}
-       vectors/expected.mem : hasil yang diharapkan sesudah tiap tick
-                              -> {state[2:0], lampu[7:0]}
-                              (indeks 0 = kondisi tepat setelah reset)
+       vectors/n_ticks.mem   : jumlah tick (heksadesimal)
+       vectors/stim.mem      : stimulus tiap tick  -> {skenario[3:0], kode[3:0]}
+       vectors/expected.mem  : hasil yang diharapkan sesudah tiap tick
+                               -> {state[2:0], lampu[7:0]}
+                               (indeks 0 = kondisi tepat setelah reset)
 
 Urutan bit lampu (MSB -> LSB):
   a_red a_yellow a_green b_red b_yellow b_green ped_red ped_green
@@ -25,18 +25,17 @@ from pathlib import Path
 # ---------------------------------------------------------------------
 # Parameter waktu, dalam detik (HARUS sama dengan parameter DUT di testbench)
 # ---------------------------------------------------------------------
-T_GREEN = 10   # hijau normal
-T_MIN = 5      # hijau minimum sebelum tombol dilayani
-T_YELLOW = 3   # kuning
-T_ALLRED = 1   # semua merah (jeda pengaman)
-T_WALK = 7     # pejalan hijau
-T_FLASH = 3    # pejalan hijau berkedip
+T_GREEN = 10    # hijau normal
+T_MIN = 5       # hijau minimum sebelum tombol dilayani
+T_YELLOW = 3    # kuning
+T_ALLRED = 1    # semua merah (jeda pengaman)
+T_WALK = 7      # pejalan hijau
+T_FLASH = 3     # pejalan hijau berkedip
 
 # ---------------------------------------------------------------------
 # Kode state (HARUS sama dengan enum state_t di RTL)
 # ---------------------------------------------------------------------
 S_A_GREEN, S_A_YELLOW, S_B_GREEN, S_B_YELLOW, S_ALL_RED, S_PED_WALK, S_PED_FLASH = range(7)
-
 NAMA_STATE = ["S_A_GREEN", "S_A_YELLOW", "S_B_GREEN", "S_B_YELLOW",
               "S_ALL_RED", "S_PED_WALK", "S_PED_FLASH"]
 
@@ -96,9 +95,9 @@ class TrafficLightModel:
 
     def reset(self):
         self.state = S_A_GREEN
-        self.elapsed = 0   # detik yang sudah dijalani di fase sekarang
-        self.ped_req = 0   # ada permintaan menyeberang
-        self.next_b = 0    # 1 = setelah fase pejalan, giliran B hijau
+        self.elapsed = 0      # detik yang sudah dijalani di fase sekarang
+        self.ped_req = 0      # ada permintaan menyeberang
+        self.next_b = 0       # 1 = setelah fase pejalan, giliran B hijau
 
     def lampu(self):
         """8 bit lampu sesuai warna state sekarang."""
@@ -251,9 +250,9 @@ def susun_skenario():
 
 def main():
     p = susun_skenario()
-
     folder = Path(__file__).parent / "vectors"
     folder.mkdir(exist_ok=True)
+
     n = len(p.stim)
     (folder / "n_ticks.mem").write_text(f"{n:04x}\n")
     (folder / "stim.mem").write_text("".join(f"{sc:x}{kode:x}\n" for sc, kode in p.stim))

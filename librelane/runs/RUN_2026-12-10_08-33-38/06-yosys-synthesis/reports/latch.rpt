@@ -1,0 +1,12 @@
+
+17. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\traffic_light_core.\a_red' from process `\traffic_light_core.$proc$/home/agung/Downloads/TUBES_APSDICK/src/traffic_light_core.sv:205$28'.
+No latch inferred for signal `\traffic_light_core.\a_yellow' from process `\traffic_light_core.$proc$/home/agung/Downloads/TUBES_APSDICK/src/traffic_light_core.sv:205$28'.
+No latch inferred for signal `\traffic_light_core.\a_green' from process `\traffic_light_core.$proc$/home/agung/Downloads/TUBES_APSDICK/src/traffic_light_core.sv:205$28'.
+No latch inferred for signal `\traffic_light_core.\b_red' from process `\traffic_light_core.$proc$/home/agung/Downloads/TUBES_APSDICK/src/traffic_light_core.sv:205$28'.
+No latch inferred for signal `\traffic_light_core.\b_yellow' from process `\traffic_light_core.$proc$/home/agung/Downloads/TUBES_APSDICK/src/traffic_light_core.sv:205$28'.
+No latch inferred for signal `\traffic_light_core.\b_green' from process `\traffic_light_core.$proc$/home/agung/Downloads/TUBES_APSDICK/src/traffic_light_core.sv:205$28'.
+No latch inferred for signal `\traffic_light_core.\ped_red' from process `\traffic_light_core.$proc$/home/agung/Downloads/TUBES_APSDICK/src/traffic_light_core.sv:205$28'.
+No latch inferred for signal `\traffic_light_core.\ped_green' from process `\traffic_light_core.$proc$/home/agung/Downloads/TUBES_APSDICK/src/traffic_light_core.sv:205$28'.
+No latch inferred for signal `\traffic_light_core.\state_next' from process `\traffic_light_core.$proc$/home/agung/Downloads/TUBES_APSDICK/src/traffic_light_core.sv:104$1'.
+No latch inferred for signal `\traffic_light_core.\phase_done' from process `\traffic_light_core.$proc$/home/agung/Downloads/TUBES_APSDICK/src/traffic_light_core.sv:104$1'.

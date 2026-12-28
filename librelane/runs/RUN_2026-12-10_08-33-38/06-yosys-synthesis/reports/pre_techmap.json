@@ -1,0 +1,65 @@
+{
+   "creator": "Yosys 0.62 (git sha1 7326bb7d6641500ecb285c291a54a662cb1e76cf, clang++ 21.1.2 -fPIC -O3)",
+   "invocation": "stat -json -liberty /home/agung/Downloads/TUBES_APSDICK/librelane/runs/RUN_2026-12-10_08-33-38/tmp/c3e9320a1ecd4d8a98d0c1c416b46200.lib ",
+   "modules": {
+      "\\traffic_light_core": {
+         "num_wires":         449,
+         "num_wire_bits":     506,
+         "num_pub_wires":     21,
+         "num_pub_wire_bits": 74,
+         "num_ports":         11,
+         "num_port_bits":     11,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         499,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$_ANDNOT_": 144,
+            "$_AND_": 8,
+            "$_DFFE_PN0N_": 4,
+            "$_DFFE_PN0P_": 3,
+            "$_DFF_PN0_": 58,
+            "$_DFF_PN1_": 1,
+            "$_MUX_": 3,
+            "$_NAND_": 43,
+            "$_NOR_": 18,
+            "$_NOT_": 9,
+            "$_ORNOT_": 21,
+            "$_OR_": 140,
+            "$_XNOR_": 19,
+            "$_XOR_": 28
+         }
+      }
+   },
+      "design": {
+         "num_wires":         449,
+         "num_wire_bits":     506,
+         "num_pub_wires":     21,
+         "num_pub_wire_bits": 74,
+         "num_ports":         11,
+         "num_port_bits":     11,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         499,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$_ANDNOT_": 144,
+            "$_AND_": 8,
+            "$_DFFE_PN0N_": 4,
+            "$_DFFE_PN0P_": 3,
+            "$_DFF_PN0_": 58,
+            "$_DFF_PN1_": 1,
+            "$_MUX_": 3,
+            "$_NAND_": 43,
+            "$_NOR_": 18,
+            "$_NOT_": 9,
+            "$_ORNOT_": 21,
+            "$_OR_": 140,
+            "$_XNOR_": 19,
+            "$_XOR_": 28
+         }
+      }
+}
+
